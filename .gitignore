@@ -80,3 +80,16 @@ blob-report/
 
 # local tool state / scratch (autosync drift cleanup 2026-11-20)
 docs/store/ios/demo-link.txt
+# --- Environment: never commit real values -----------------------------------
+# --- Build output ------------------------------------------------------------
+build/
+.gradle/
+# --- Editor and OS -----------------------------------------------------------
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+*.swp
+# --- Logs and local scratch --------------------------------------------------
+.scratch/
