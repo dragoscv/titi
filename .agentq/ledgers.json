@@ -1,0 +1,21 @@
+{
+  "$schema": "https://codwen.com/schemas/ledger.schema.json",
+  "version": 1,
+  "ledgers": [
+    {
+      "id": "titi",
+      "kind": "tracker",
+      "path": "docs/TITI.ledger.jsonl",
+      "views": [
+        {
+          "format": "csv",
+          "path": "docs/TITI.csv"
+        },
+        {
+          "format": "md",
+          "path": "docs/TITI.md"
+        }
+      ]
+    }
+  ]
+}
