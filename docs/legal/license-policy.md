@@ -2,9 +2,9 @@
 
 ## This project
 
-- **Posture:** <open source | proprietary | source-available>
-- **The project's license:** <SPDX id, e.g. MIT, Apache-2.0, UNLICENSED>
-- **Where the source lives / who may use it:** <one sentence>
+- **Posture:** open source
+- **The project's license:** AGPL-3.0-only
+- **Where the source lives / who may use it:** source at <https://github.com/dragoscv/titi>; anyone may use, study, modify and redistribute it under AGPL-3.0-only, and running a modified relay or web app for others obliges them to publish their changes.
 
 ## Dependency licenses
 

@@ -1,0 +1,75 @@
+Titi — third-party notices
+==========================
+
+Titi is licensed under the GNU Affero General Public License, version 3 only
+(AGPL-3.0-only). The full licence text is in LICENSE.
+
+Copyright 2026 Dragos-Catalin Vladulescu. All rights reserved except as granted
+by the AGPL-3.0-only licence and the licences of the components below.
+
+The project is open source: the source lives at <https://github.com/dragoscv/titi>
+and anyone may use, study, modify and redistribute it under the AGPL-3.0-only
+terms; running a modified relay or web app for others obliges you to publish your
+changes. Contributions are accepted under the same licence — see CONTRIBUTING.md.
+
+Third-party components
+----------------------
+
+Titi links the following third-party packages — the direct dependencies declared
+in the workspace manifests. Each is used under its own licence. The complete
+transitive list, generated from the lockfiles, is published as an SPDX/CycloneDX
+SBOM by `.github/workflows/sbom.yml` on every push and release.
+
+| Component                  | Licence                        |
+| -------------------------- | ------------------------------ |
+| @axe-core/playwright       | MPL-2.0                        |
+| @babel/core                | MIT                            |
+| @bufbuild/protobuf         | (Apache-2.0 AND BSD-3-Clause)  |
+| @hono/node-server          | MIT                            |
+| @hono/node-ws              | MIT                            |
+| @playwright/test           | Apache-2.0                     |
+| @resvg/resvg-js            | MPL-2.0                        |
+| @rolldown/plugin-babel     | MIT                            |
+| @serwist/turbopack         | MIT                            |
+| @tailwindcss/postcss       | MIT                            |
+| @tailwindcss/vite          | MIT                            |
+| @tauri-apps/api            | Apache-2.0 OR MIT              |
+| @tauri-apps/cli            | Apache-2.0 OR MIT              |
+| @types/node                | MIT                            |
+| @types/qrcode              | MIT                            |
+| @types/react               | MIT                            |
+| @types/react-dom           | MIT                            |
+| @types/ws                  | MIT                            |
+| @vitejs/plugin-react       | MIT                            |
+| @vitest/coverage-v8        | MIT                            |
+| babel-plugin-react-compiler| MIT                            |
+| clsx                       | MIT                            |
+| esbuild                    | MIT                            |
+| hono                       | MIT                            |
+| lefthook                   | MIT                            |
+| lucide-react               | ISC                            |
+| motion                     | MIT                            |
+| next                       | MIT                            |
+| oxlint                     | MIT                            |
+| oxlint-tsgolint            | MIT                            |
+| postcss                    | MIT                            |
+| qrcode                     | MIT                            |
+| react                      | MIT                            |
+| react-dom                  | MIT                            |
+| serwist                    | MIT                            |
+| tailwind-merge             | MIT                            |
+| tailwindcss                | MIT                            |
+| tsup                       | MIT                            |
+| tsx                        | MIT                            |
+| turbo                      | MIT                            |
+| typescript                 | Apache-2.0                     |
+| vite                       | MIT                            |
+| vitest                     | MIT                            |
+| ws                         | MIT                            |
+| zod                        | MIT                            |
+| zustand                    | MIT                            |
+
+The two MPL-2.0 components (`@axe-core/playwright`, `@resvg/resvg-js`) are
+development-only tools (accessibility checks and icon rasterisation); they are
+not linked into any shipped binary. The licence policy that governs which
+dependency licences are acceptable is in docs/legal/license-policy.md.

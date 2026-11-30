@@ -23,6 +23,18 @@ const schema = z.object({
 
 export type Config = z.infer<typeof schema>;
 
-export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
-  return schema.parse(env);
+/**
+ * Validate the environment once, at startup, and fail fast naming the offending
+ * variables instead of surfacing a raw ZodError deep inside a request handler.
+ */
+export function createEnv(env: NodeJS.ProcessEnv = process.env): Config {
+  const parsed = schema.safeParse(env);
+  if (!parsed.success) {
+    const names = [...new Set(parsed.error.issues.map((i) => i.path.join(".")))].join(", ");
+    throw new Error(`invalid environment: ${names}`);
+  }
+  return parsed.data;
 }
+
+/** Back-compat alias used by the entrypoint and the tests. */
+export const loadConfig = createEnv;

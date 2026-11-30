@@ -1,76 +1,61 @@
 {
   "$schema": "https://standard.codwen.com/schema/codwen.platform.json",
-  "$comment": "The product surface as structured facts. Delete the sections this project does not have - every field is optional and each facet reports only what it is missing. Run `codwen explain product.model` for the shape.",
+  "$comment": "Titi's product surface as structured facts. Titi is offline-first and account-less, so it has no sign-in roles and no server-side tenancy.",
   "surface": {
-    "public": ["/", "/pricing", "/docs", "/login"],
-    "private": ["/app/*", "/settings/*"],
-    "individual": ["/app/profile", "/app/sessions"],
-    "shared": ["/app/workspace/*"],
-    "classification": ["public", "internal", "personal"]
+    "public": ["/", "/privacy", "/support", "/j/[token]", "/~offline"],
+    "private": [],
+    "individual": [],
+    "shared": [],
+    "classification": ["public", "device-local"]
   },
   "identity": {
-    "methods": ["passkey", "password", "oidc"],
-    "providers": ["google", "github"],
-    "mfa": ["totp", "recovery-codes"],
-    "session": "httpOnly-cookie",
-    "recovery": "verified-email",
+    "methods": ["anonymous"],
+    "providers": [],
+    "mfa": [],
+    "session": null,
+    "recovery": null,
     "issuer": null
   },
-  "roles": [
-    {
-      "key": "owner",
-      "label": "Owner",
-      "screens": ["*"],
-      "permissions": ["*"],
-      "enforcedBy": "server"
-    },
-    {
-      "key": "member",
-      "label": "Member",
-      "screens": ["/app/*"],
-      "permissions": ["read", "write"],
-      "enforcedBy": "server"
-    },
-    {
-      "key": "viewer",
-      "label": "Viewer",
-      "screens": ["/app/*"],
-      "permissions": ["read"],
-      "enforcedBy": "server"
-    }
-  ],
   "tenancy": {
-    "model": "shared-schema",
-    "isolateBy": "organization_id",
-    "enforcedBy": ["app-query-helper"],
+    "model": "none",
+    "isolateBy": null,
+    "enforcedBy": ["none"],
     "leakTest": null
   },
   "domains": [
+    { "host": "titi.dragoscatalin.ro", "env": "prod", "canonical": true },
+    { "host": "titi.app", "env": "prod", "canonical": false }
+  ],
+  "stores": [
     {
-      "host": "app.example.com",
-      "purpose": "console",
-      "env": "prod",
-      "canonical": true
+      "surface": "android",
+      "store": "play",
+      "id": "ro.titi.app",
+      "status": "in-review",
+      "listing": "docs/store/LISTING.md",
+      "privacyManifest": null
     },
     {
-      "host": "api.example.com",
-      "purpose": "api",
-      "env": "prod",
-      "canonical": true
+      "surface": "ios",
+      "store": "app-store",
+      "id": "ro.titi.app",
+      "status": "draft",
+      "listing": "docs/store/ios",
+      "privacyManifest": null
     },
     {
-      "host": "example.com",
-      "purpose": "marketing",
-      "env": "prod",
-      "canonical": true,
-      "redirectFrom": ["www.example.com"]
+      "surface": "windows",
+      "store": "gh-releases",
+      "id": "dragoscv/titi",
+      "status": "live",
+      "listing": null,
+      "privacyManifest": null
     }
   ],
-  "stores": [],
   "routes": {
     "manifest": null,
-    "convention": "filesystem app-router",
-    "protectedGlob": ["/app/**"],
-    "deepLinks": []
+    "convention": "Next.js app-router PWA (apps/web/src/app) plus Android/iOS universal links",
+    "protectedGlob": [],
+    "deepLinks": ["/j/[token]"]
   }
 }

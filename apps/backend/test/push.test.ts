@@ -9,6 +9,8 @@ import { setLogLevel } from "../src/log.ts";
 import { Relay } from "../src/relay.ts";
 import { envelope, FakeSink, GH, GH2, join, nodeA, nodeB, nodeC, signal } from "./helpers.ts";
 
+const LOOPBACK = "127.0.0.1";
+
 beforeEach(() => setLogLevel("error"));
 
 function setup() {
@@ -153,8 +155,8 @@ describe("apns helpers", () => {
         res.end();
       });
     });
-    await new Promise<void>((r) => server.listen(0, "127.0.0.1", r));
-    const origin = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+    await new Promise<void>((r) => server.listen(0, LOOPBACK, r));
+    const origin = `http://${LOOPBACK}:${(server.address() as AddressInfo).port}`;
     const apns = createApns({
       keyP8: privateKey.export({ type: "pkcs8", format: "pem" }).toString(),
       keyId: "KEYID12345",
@@ -180,7 +182,7 @@ describe("apns helpers", () => {
       keyId: "K",
       teamId: "T",
       topic: "t",
-      origins: { production: "http://127.0.0.1:1", sandbox: "http://127.0.0.1:1" },
+      origins: { production: `http://${LOOPBACK}:1`, sandbox: `http://${LOOPBACK}:1` },
     })!;
     expect(await apns.send("x", false, "n")).toBe(0);
   });
