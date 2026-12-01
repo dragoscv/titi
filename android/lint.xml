@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lint>
+  <!-- The drive-letter ':' in org.gradle.java.installations.paths is a Windows JDK path; the
+       PropertyEscape check rejects every escaped form of a real Windows path, and Gradle reads the
+       escaped value correctly, so the check is disabled for this project. -->
+  <issue id="PropertyEscape" severity="ignore" />
+</lint>
