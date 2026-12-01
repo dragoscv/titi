@@ -29,7 +29,10 @@ commit-msg:
 pre-push:
   jobs:
     - name: js-gates
-      run: pwsh -NoProfile -File scripts/gates.ps1 -Only js
+      # scripts/land_gate.ps1 is the tracked bootstrap: it installs deps when the slot has none, then
+      # runs the same `gates.ps1 -Only js`. A land slot is reset bare, so a plain `gates.ps1 -Only js`
+      # cannot resolve turbo there ("Cannot find module ...turbo") and would block every land.
+      run: pwsh -NoProfile -File scripts/land_gate.ps1
     - name: native-gates
       run: pwsh -NoProfile -File scripts/gates.ps1 -Only native
       skip:
