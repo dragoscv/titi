@@ -2,7 +2,8 @@
 import { writeFileSync } from "node:fs";
 const out = process.argv[2] ?? ".copilot-tmp/tv.png";
 const port = process.argv[3] ?? "9222";
-const list = await (await fetch(`http://localhost:${port}/json`)).json();
+const host = process.env.CDP_HOST ?? "localhost";
+const list = await (await fetch(`http://${host}:${port}/json`)).json();
 const page = list.find((p) => p.type === "page") ?? list[0];
 const ws = new WebSocket(page.webSocketDebuggerUrl);
 await new Promise((r, j) => { ws.onopen = r; ws.onerror = j; });

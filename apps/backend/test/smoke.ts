@@ -9,7 +9,8 @@ import { WebSocket } from "ws";
 
 const PORT = 18080;
 const remote = process.env.TITI_RELAY_URL;
-const httpBase = remote ?? `http://127.0.0.1:${PORT}`;
+const host = process.env.TITI_RELAY_HOST ?? "127.0.0.1";
+const httpBase = remote ?? `http://${host}:${PORT}`;
 const wsBase = httpBase.replace(/^http/, "ws");
 const server = remote
   ? null

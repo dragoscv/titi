@@ -12,7 +12,6 @@ crate-type = ["cdylib", "rlib"]
 [dependencies]
 titi-core = { workspace = true, default-features = false, features = ["json"] }
 wasm-bindgen = { workspace = true }
-js-sys = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
 

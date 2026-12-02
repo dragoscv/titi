@@ -193,8 +193,8 @@ fn reply_react_edit_delete_between_engines() {
     assert!(net.engines[1].delete_message(gid, orig, now).is_err());
 
     // search finds it diacritic-blind on both
-    for i in 0..2 {
-        assert_eq!(net.engines[i].search(Some(&gid), "tabara", 10).len(), 1);
+    for e in &net.engines {
+        assert_eq!(e.search(Some(&gid), "tabara", 10).len(), 1);
     }
 
     // A deletes for everyone → tombstone, search empty, quote cleared

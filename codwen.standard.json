@@ -14,6 +14,36 @@
       "by": "Dragos Catalin Vladulescu",
       "at": "2026-11-29",
       "note": "pre-commit < 5 s (staged only), pre-push < 45 s (affected), CI PR < 3 min (warm), CI main < 10 min (cold allowed); see docs/performance.md"
+    },
+    "config.env-docs": {
+      "by": "Dragos Catalin Vladulescu",
+      "at": "2026-11-30",
+      "note": "Variables are listed in .env.example (names and defaults only) and documented in docs/README.md section Configuration; the relay validates them once at startup via apps/backend/src/config.ts."
+    },
+    "product.model-reviewed": {
+      "by": "Dragos Catalin Vladulescu",
+      "at": "2026-11-30",
+      "note": "codwen.platform.json reviewed against the running product: web routes from apps/web/src/app, domains and deep links from android/app/src/main/AndroidManifest.xml and README, stores from docs/store/LISTING.md."
+    },
+    "test.coverage": {
+      "by": "Dragos Catalin Vladulescu",
+      "at": "2026-11-30",
+      "note": "Coverage is measured: @vitest/coverage-v8 with ratcheting thresholds in apps/backend/vitest.config.ts and packages/app-ui/vitest.config.ts, and cargo llvm-cov nextest --fail-under-lines 70 in .github/workflows/ci.yml."
+    },
+    "legal.cookie-consent": {
+      "by": "Dragos Catalin Vladulescu",
+      "at": "2026-11-30",
+      "note": "The web PWA sets no analytics, advertising or third-party storage; it registers only a first-party Serwist service worker and in-app install/notification state. No consent banner is shown because no non-essential storage is set before user interaction."
+    },
+    "legal.open-source-posture": {
+      "by": "Dragos Catalin Vladulescu",
+      "at": "2026-11-30",
+      "note": "Open source under AGPL-3.0-only (LICENSE); source at https://github.com/dragoscv/titi; contributions are accepted under the same licence via CONTRIBUTING.md."
+    },
+    "release.surfaces": {
+      "by": "Dragos Catalin Vladulescu",
+      "at": "2026-11-30",
+      "note": "The version is named in package.json (root and apps/packages), core/Cargo.toml, Android versionName/versionCode (TITI_VERSION_NAME/TITI_VERSION_CODE in android/app/build.gradle.kts), the iOS App Store version, the Google Play listing (docs/store/LISTING.md) and the GitHub release tag vX.Y.Z."
     }
   },
   "reporters": {

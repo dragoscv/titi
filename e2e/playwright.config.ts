@@ -7,9 +7,10 @@ import { defineConfig, devices } from "@playwright/test";
 //   E2E_RELAY_URL  → relay the browsers use (default: the local one)
 const RELAY_PORT = 18080;
 const WEB_PORT = 3141;
+const HOST = process.env.E2E_HOST ?? "127.0.0.1";
 const remote = process.env.E2E_BASE_URL;
 const ci = !!process.env.CI;
-export const RELAY_WS = process.env.E2E_RELAY_URL ?? `ws://127.0.0.1:${RELAY_PORT}/v1/ws`;
+export const RELAY_WS = process.env.E2E_RELAY_URL ?? `ws://${HOST}:${RELAY_PORT}/v1/ws`;
 
 export default defineConfig({
   testDir: "./tests",
@@ -21,7 +22,7 @@ export default defineConfig({
   expect: { timeout: 10_000 },
   reporter: ci ? [["github"], ["html", { open: "never" }], ["junit", { outputFile: "test-results/junit.xml" }]] : [["list"], ["html", { open: "never" }]],
   use: {
-    baseURL: remote ?? `http://127.0.0.1:${WEB_PORT}`,
+    baseURL: remote ?? `http://${HOST}:${WEB_PORT}`,
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
     video: "retain-on-failure",
@@ -40,7 +41,7 @@ export default defineConfig({
           name: "relay",
           command: "pnpm --filter @titi/backend exec tsx src/index.ts",
           cwd: "..",
-          url: `http://127.0.0.1:${RELAY_PORT}/health`,
+          url: `http://${HOST}:${RELAY_PORT}/health`,
           env: { PORT: String(RELAY_PORT), LOG_LEVEL: "info" },
           reuseExistingServer: !ci,
           stdout: "pipe",
@@ -51,7 +52,7 @@ export default defineConfig({
           name: "web",
           command: process.env.E2E_WEB === "dev" ? "pnpm --filter @titi/web dev" : "pnpm --filter @titi/web start",
           cwd: "..",
-          url: `http://127.0.0.1:${WEB_PORT}`,
+          url: `http://${HOST}:${WEB_PORT}`,
           reuseExistingServer: !ci,
           stdout: "pipe",
           stderr: "pipe",
