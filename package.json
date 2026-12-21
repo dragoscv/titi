@@ -27,11 +27,11 @@
   "devDependencies": {
     "@playwright/test": "catalog:",
     "@resvg/resvg-js": "2.6.2",
-    "lefthook": "2.1.14",
-    "oxlint": "1.86.0",
-    "oxlint-tsgolint": "7.0.2003",
-    "turbo": "2.11.5",
-    "typescript": "7.0.2"
+    "lefthook": "2.3.3",
+    "oxlint": "1.98.0",
+    "oxlint-tsgolint": "7.1.2000",
+    "turbo": "2.11.17",
+    "typescript": "7.1.2"
   },
   "pnpm": {
     "overrides": {
